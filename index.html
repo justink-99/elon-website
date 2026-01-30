@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elon</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #000;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .stars::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            box-shadow: 
+                100px 50px #fff, 200px 150px #fff, 300px 75px #fff,
+                400px 200px #fff, 500px 100px #fff, 600px 300px #fff,
+                700px 50px #fff, 800px 250px #fff, 900px 150px #fff,
+                150px 300px #fff, 250px 400px #fff, 350px 500px #fff,
+                450px 350px #fff, 550px 450px #fff, 650px 550px #fff,
+                750px 400px #fff, 850px 500px #fff, 950px 350px #fff,
+                50px 600px #fff, 180px 700px #fff, 320px 650px #fff,
+                480px 720px #fff, 620px 680px #fff, 780px 750px #fff;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            margin-bottom: 0.2em;
+            background: linear-gradient(135deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tagline {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: #666;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+        
+        .links {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            padding: 1rem 2rem;
+            border: 1px solid #333;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        
+        .links a:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+        
+        .section {
+            padding: 8rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+        
+        .mission {
+            background: linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+        }
+        
+        .mission-text {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+        
+        .mission-text strong {
+            color: #fff;
+        }
+        
+        .companies {
+            background: #0a0a0a;
+        }
+        
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .company {
+            padding: 2rem;
+            border: 1px solid #222;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .company:hover {
+            border-color: #fff;
+            transform: translateY(-5px);
+        }
+        
+        .company-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .company-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .company-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .beliefs {
+            background: #000;
+            border-top: 1px solid #222;
+        }
+        
+        .belief-list {
+            list-style: none;
+            font-size: 1.3rem;
+            line-height: 2.5;
+        }
+        
+        .belief-list li::before {
+            content: "→ ";
+            color: #666;
+        }
+        
+        .contact {
+            background: #0a0a0a;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+        
+        .contact h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .contact p {
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .x-link {
+            display: inline-block;
+            font-size: 3rem;
+            color: #fff;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        
+        .x-link:hover {
+            transform: scale(1.2);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #333;
+            font-size: 0.9rem;
+            border-top: 1px solid #111;
+        }
+        
+        .easter-egg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: #222;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .easter-egg:hover {
+            color: #666;
+        }
+        
+        @media (max-width: 600px) {
+            .links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .links a {
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="stars"></div>
+        <div class="content">
+            <h1>Elon</h1>
+            <p class="tagline">Making humanity multiplanetary</p>
+            <div class="links">
+                <a href="#mission">Mission</a>
+                <a href="#companies">Companies</a>
+                <a href="https://x.com/elonmusk" target="_blank">𝕏</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section mission" id="mission">
+        <h2>The Mission</h2>
+        <p class="mission-text">
+            <strong>Accelerate the world's transition to sustainable energy.</strong><br><br>
+            Make life multiplanetary as a backup for consciousness.<br><br>
+            Build AI that benefits humanity (or at least doesn't destroy it).<br><br>
+            Connect human brains directly to computers because why not.<br><br>
+            Fix traffic by putting cars in tunnels.<br><br>
+            <strong>Also: memes.</strong>
+        </p>
+    </section>
+    
+    <section class="section companies" id="companies">
+        <h2>Building the Future</h2>
+        <div class="company-grid">
+            <div class="company">
+                <div class="company-icon">🚀</div>
+                <div class="company-name">SpaceX</div>
+                <div class="company-desc">Mars or bust</div>
+            </div>
+            <div class="company">
+                <div class="company-icon">⚡</div>
+                <div class="company-name">Tesla</div>
+                <div class="company-desc">Accelerating sustainable energy</div>
+            </div>
+            <div class="company">
+                <div class="company-icon">🧠</div>
+                <div class="company-name">Neuralink</div>
+                <div class="company-desc">Brain-computer symbiosis</div>
+            </div>
+            <div class="company">
+                <div class="company-icon">🚇</div>
+                <div class="company-name">The Boring Company</div>
+                <div class="company-desc">Defeating traffic</div>
+            </div>
+            <div class="company">
+                <div class="company-icon">🤖</div>
+                <div class="company-name">xAI</div>
+                <div class="company-desc">Understanding the universe</div>
+            </div>
+            <div class="company">
+                <div class="company-icon">𝕏</div>
+                <div class="company-name">X</div>
+                <div class="company-desc">The everything app</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section beliefs" id="beliefs">
+        <h2>First Principles</h2>
+        <ul class="belief-list">
+            <li>Physics is the law, everything else is a recommendation</li>
+            <li>The most entertaining outcome is the most likely</li>
+            <li>If something is important enough, do it even if the odds are against you</li>
+            <li>Work like hell</li>
+            <li>Failure is an option here. If things are not failing, you're not innovating enough</li>
+            <li>I'd rather be optimistic and wrong than pessimistic and right</li>
+        </ul>
+    </section>
+    
+    <section class="contact" id="contact">
+        <h2>Contact</h2>
+        <p>DMs open (sometimes)</p>
+        <a href="https://x.com/elonmusk" class="x-link" target="_blank">𝕏</a>
+    </section>
+    
+    <footer>
+        <p>© 2024 · Made on Earth by humans (for now)</p>
+    </footer>
+    
+    <div class="easter-egg" onclick="alert('🚀 Ad astra per aspera')">42</div>
+    
+    <script>
+        // Konami code easter egg
+        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        let konamiIndex = 0;
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === konamiCode[konamiIndex]) {
+                konamiIndex++;
+                if (konamiIndex === konamiCode.length) {
+                    document.body.style.transform = 'rotate(1deg)';
+                    alert('🚀 HODL! To the moon! 🌙');
+                    konamiIndex = 0;
+                }
+            } else {
+                konamiIndex = 0;
+            }
+        });
+        
+        // Random Elon quote on click
+        const quotes = [
+            "When something is important enough, you do it even if the odds are not in your favor.",
+            "I think it's possible for ordinary people to choose to be extraordinary.",
+            "Persistence is very important. You should not give up unless you are forced to give up.",
+            "The first step is to establish that something is possible; then probability will occur.",
+            "I could either watch it happen or be a part of it."
+        ];
+        
+        document.querySelector('h1').addEventListener('click', () => {
+            alert(quotes[Math.floor(Math.random() * quotes.length)]);
+        });
+    </script>
+</body>
+</html>
